@@ -1,0 +1,511 @@
+/* ============================================================
+   randaoma "TempPro-Mini" portable-AC advertorial — German (DE)
+   Ported from the source page's inline <style> blocks.
+   ------------------------------------------------------------
+   The source loads Google Fonts (Roboto/Poppins/Montserrat) but
+   never applies them — every computed font-family resolves to
+   the browser default (Helvetica/sans-serif). So this sheet uses
+   a Helvetica-first system stack and loads no webfonts.
+   ============================================================ */
+
+/* --- Reset --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* --- Base typography --- */
+html,
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Source sets no line-height on <body>, so non-<p>/<heading> text
+     uses the browser default ("normal"). */
+  line-height: normal;
+}
+
+p {
+  margin-bottom: 25px;
+  font-size: 18px;
+  line-height: 2;
+  color: rgb(38, 38, 38);
+}
+
+a {
+  color: rgb(34, 129, 201);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+a:hover {
+  color: rgb(36, 83, 125);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 40px;
+  line-height: 63px;
+  margin: 0 0 25px;
+  color: #000;
+}
+
+h2 {
+  color: rgb(51, 51, 51);
+  font-size: 34px;
+  font-weight: 700;
+  margin: 35px 0;
+  line-height: 1.3;
+}
+
+h3 {
+  color: rgb(51, 51, 51);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 25px 0;
+  line-height: 1.3;
+}
+
+/* --- Root + two-column layout --- */
+.smb-presell1 {
+  max-width: 100%;
+}
+
+.smb-page-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+}
+
+.smb-page-left {
+  padding: 10px;
+  max-width: 840px;
+  margin: 0 auto;
+  flex: 1 1 0;
+}
+
+.smb-left-main {
+  max-width: 100%;
+}
+
+.smb-left-main .smb-main-img {
+  max-width: 100%;
+  border: 0;
+  margin: 35px auto;
+  display: block;
+}
+
+/* --- "Anzeige" advertisement strip --- */
+.advertisement {
+  margin: 0;
+  font-size: 13px;
+  color: #fff;
+  text-align: center;
+  background: #000;
+}
+
+/* --- Static top logo bar --- */
+.logo-bar {
+  padding: 25px 0 15px;
+  background: #fff;
+  border-bottom: 1px solid rgb(229, 229, 229);
+  position: relative;
+}
+
+.logo-bar-heart {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 25px;
+}
+
+.row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.logo-bar-box {
+  position: relative;
+}
+
+.col-lg {
+  flex: 0 0 66.6667%;
+  max-width: 66.6667%;
+}
+
+/* Logo badge renders at 180x50 (source #im6k / #ir667 override). */
+.logo-bar-img,
+.fixed-logo-img {
+  max-width: 100%;
+  width: 180px;
+  height: 50px;
+}
+
+/* --- Fixed top bar (hidden by default, revealed on scroll via JS) --- */
+.logo-bar-fixed {
+  display: none;
+  position: fixed;
+  width: 100%;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  box-shadow: rgba(119, 119, 119, 0.28) 0 3px 5px;
+}
+
+.logo-bar-fixed.is-visible {
+  display: block;
+}
+
+.logo-bar-fixed-heart {
+  padding: 0 15px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.fixed-img-module {
+  float: left;
+  width: calc(100% - 380px);
+}
+
+.fixed-logo {
+  display: inline-block;
+  padding: 10px;
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+
+.fixed-btn-module {
+  float: right;
+  max-width: 380px;
+  width: 100%;
+  padding: 15px 0;
+}
+
+.fixed-btn {
+  width: 320px;
+  height: auto;
+  background: linear-gradient(rgb(75, 206, 14), rgb(36, 103, 5));
+  border-radius: 40px;
+  color: #fff;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 18px 12px;
+  cursor: pointer;
+  float: right;
+  margin-top: 4px;
+  position: relative;
+  transition: all 0.5s ease;
+  display: inline-block;
+}
+
+.fixed-btn:hover {
+  filter: brightness(1.08);
+  transform: scale(1.02);
+}
+
+/* --- Author byline --- */
+.smb-autor {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.smb-autor-img {
+  max-width: 40px;
+  max-height: 40px;
+  border-radius: 30px;
+  margin-right: 10px;
+}
+
+.smb-autor-content {
+  text-align: left;
+  border-left: 2px solid rgb(76, 76, 76);
+  padding-left: 20px;
+}
+
+.smb-autor-name {
+  color: rgb(76, 76, 76);
+  font-size: 16px;
+  display: block;
+  font-weight: 700;
+}
+
+.smb-autor-date {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgb(145, 155, 163);
+}
+
+/* --- Source-ID helper classes --- */
+/* #is87mp: light-yellow highlight on the intro lead paragraph. */
+.rm-intro-highlight {
+  background: rgb(255, 253, 188);
+  padding-left: 10px;
+}
+
+/* #i1shmb: centered founder quote. */
+.rm-italic-quote {
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* --- Link-wrapped article images (source anchors: display:block; padding:5px) --- */
+.rm-media-link {
+  display: block;
+  padding: 5px;
+}
+
+.rm-media-link img {
+  display: block;
+  max-width: 100%;
+}
+
+/* --- Inline CTA button (in-article) --- */
+.smb-click-button {
+  padding: 15px;
+  margin: 20px auto;
+  width: 90%;
+  display: block;
+  text-align: center;
+  border-radius: 10px;
+  background: rgb(0, 193, 72);
+  box-shadow: rgb(0, 108, 40) 0 3px 0 0;
+}
+
+.smb-click-button a {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.smb-click-button a:hover {
+  color: rgb(255, 240, 0);
+}
+
+/* --- Red-bordered offer box --- */
+.smb-border-main {
+  padding: 15px;
+  border: 2px solid red;
+}
+
+/* --- Right sidebar / sticky product card --- */
+.smb-page-right {
+  flex: 1 1 0;
+  padding: 10px;
+  max-width: 300px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.smb-right-main {
+  position: sticky;
+  top: 120px;
+  max-width: 100%;
+  display: block;
+  border: 1px solid rgb(237, 237, 237);
+  border-radius: 15px;
+}
+
+.smb-right-main .smb-main-img {
+  max-width: 100%;
+  border: 0;
+  margin: 0 auto;
+  display: block;
+}
+
+.smb-right-product-text {
+  margin: 0;
+  padding: 10px 20px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  background: rgb(34, 34, 34);
+  border-radius: 15px 15px 0 0;
+}
+
+.smb-right-product-text a {
+  color: #fff;
+}
+
+.smb-right-content {
+  max-width: 100%;
+  display: block;
+}
+
+.smb-content-text {
+  padding: 0 15px 10px;
+}
+
+/* #itksn7: slogan div is 20px + left-aligned; the inner <b> (#ip0km5) is 16px.
+   line-height pinned to 1.4 to match the source's rendered metric. */
+.smb-right-slogan-text {
+  margin: 10px 0;
+  font-size: 20px;
+  line-height: 1.4;
+  color: rgb(51, 51, 51);
+  text-align: left;
+}
+
+.smb-right-slogan-text b {
+  font-size: 16px;
+}
+
+.smb-right-button {
+  margin-top: 20px;
+  display: block;
+  padding: 15px;
+  background: rgb(0, 193, 72);
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: rgb(0, 108, 40) 0 3px 0 0;
+}
+
+.smb-right-button a {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.smb-right-button a:hover {
+  color: rgb(255, 240, 0);
+}
+
+/* --- Footer --- */
+.smb-page-footer {
+  max-width: 100%;
+  background: #000;
+  padding: 10px;
+  margin-top: 25px;
+}
+
+.smb-footer-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.smb-footer-main p {
+  color: #fff;
+  font-size: 15px;
+  margin: 5px 0;
+}
+
+.smb-footer-main a {
+  color: #fff;
+  font-size: 15px;
+}
+
+/* --- Fixed bottom CTA bar (mobile only) --- */
+.smb-button-bottom {
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 0 15px 15px;
+  position: fixed;
+  z-index: 40;
+  text-align: center;
+  display: none;
+}
+
+.smb-mb-block {
+  display: none;
+}
+
+/* --- Image hover zoom (source .picture-enlarger; defensive) --- */
+.picture-enlarger {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.picture-enlarger:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.picture-enlarger img {
+  transition: transform 0.5s ease;
+}
+
+.picture-enlarger:hover img {
+  transform: scale(1.1);
+}
+
+/* --- Responsive --- */
+@media (min-width: 769px) {
+  .columns:not(.is-desktop) {
+    display: flex;
+    align-items: stretch;
+    margin-right: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  p {
+    margin-bottom: 25px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: rgb(51, 51, 51);
+  }
+
+  h1 {
+    font-size: 28px;
+    line-height: initial;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  .col-lg {
+    flex: 0 0 100%;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .smb-autor-name {
+    font-size: 14px;
+  }
+
+  .smb-page-main {
+    flex-direction: column;
+  }
+
+  .smb-page-right {
+    max-width: 100%;
+  }
+
+  /* Mobile-only blocks (bottom CTA bar) become visible. */
+  .smb-mb-block {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 24px;
+  }
+}
